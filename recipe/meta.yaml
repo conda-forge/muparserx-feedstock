@@ -1,5 +1,5 @@
 {% set name = "muparserx" %}
-{% set version = "4.0.12" %}
+{% set version = "4.0.14" %}
 
 package:
   name: muparserx
@@ -7,10 +7,10 @@ package:
 
 source:
   url: https://github.com/beltoforion/{{ name }}/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: 941c79f9b8b924f2f22406af8587177b4b185da3c968dbe8dc371b9dbe117f6e
+  sha256: 02500cb8e0a2ec508f71f8090760d71b711e3181d01d4c7903d4b04e8825bcb7
 
 build:
-  number: 2
+  number: 0
   run_exports:
     - {{ pin_subpackage('muparserx', max_pin='x.x') }}
 
@@ -19,6 +19,7 @@ requirements:
     - cmake
     - make  # [unix]
     - {{ compiler('cxx') }}
+    - {{ stdlib("c") }}
   host:
     - llvm-openmp  # [osx]
 test:
